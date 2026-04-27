@@ -1,5 +1,29 @@
-# Vue 3 + TypeScript + Vite
+flowchart TD
 
-This template should help get you started developing with Vue 3 and TypeScript in Vite. The template uses Vue 3 `<script setup>` SFCs, check out the [script setup docs](https://v3.vuejs.org/api/sfc-script-setup.html#sfc-script-setup) to learn more.
+A[User Login] --> B[AuthStore.login]
+B --> C[POST /login]
+C --> D[store token in localStorage]
 
-Learn more about the recommended Project Setup and IDE Support in the [Vue Docs TypeScript Guide](https://vuejs.org/guide/typescript/overview.html#project-setup).
+D --> E[Router Guard]
+
+E -->|valid| F[MainLayout]
+E -->|invalid| G[Login Page]
+
+F --> H[Topic List]
+
+H --> I[Select Topic]
+I --> J[Topic Store setActive]
+
+J --> K[Manage Page]
+J --> L[Result Pages]
+
+K --> M[Upload PDF Batch]
+M --> N[POST /batch/upload]
+N --> O[WebSocket Subscribe]
+
+O --> P[File Status Updates]
+
+K --> Q[Analyze Trigger]
+Q --> R[POST /topics/{id}/analyze]
+
+R --> O
