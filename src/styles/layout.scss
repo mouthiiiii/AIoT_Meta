@@ -1,0 +1,66 @@
+.inline-flex {
+  display: inline-flex;
+}
+.flex {
+  display: flex;
+}
+.flex-d {
+  flex-direction: column;
+}
+.justify-start {
+  justify-content: start;
+}
+.justify-center {
+  justify-content: center;
+}
+.justify-end {
+  justify-content: end;
+}
+.justify-between {
+  justify-content: space-between;
+}
+.justify-around {
+  justify-content: space-around;
+}
+.align-start {
+  align-items: start;
+}
+.align-center {
+  align-items: center;
+}
+.align-end {
+  align-items: end;
+}
+.gap-y-10 {
+  row-gap: 10px;
+}
+.gap-y-24 {
+  row-gap: 24px;
+}
+.gap-x-4 {
+  column-gap: 4px;
+}
+.gap-x-7 {
+  column-gap: 7px;
+}
+.gap-x-12 {
+  column-gap: 12px;
+}
+.position-r {
+  position: relative;
+}
+.position-a {
+  position: absolute;
+}
+.w-100 {
+  width: 100%;
+}
+.y-fit {
+  height: fit-content;
+}
+.p-relative {
+  position: relative;
+}
+.z-1 {
+  z-index: 1;
+}

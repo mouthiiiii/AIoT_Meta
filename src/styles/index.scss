@@ -1,0 +1,28 @@
+@forward "layout";
+@forward "button";
+@forward "input";
+@forward "variables";
+@forward "font";
+
+/* 客製化滾動軸 start */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-button {
+  display: none;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+  border-radius: 8px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--neutral-200);
+  border-radius: 999px;
+  opacity: 0.8;
+}
+
+/* 客製化滾動軸 end */

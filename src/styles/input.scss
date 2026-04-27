@@ -1,0 +1,59 @@
+.input-login {
+  display: flex;
+  justify-content: start;
+  align-items: center;
+  height: 40px;
+  box-sizing: border-box;
+  padding: 0 10px;
+  border-radius: 8px;
+  border: none;
+  background: var(--neutral-100);
+  font-family: Noto Sans TC;
+  font-size: 16px;
+  font-weight: 400;
+  color: var(--neutral-500);
+  &::placeholder {
+    font-family: Noto Sans TC;
+    font-size: 16px;
+    font-weight: 400;
+    color: var(--neutral-300);
+  }
+}
+
+.input-login-icon {
+  display: grid;
+  grid-template-columns: 1fr 28px;
+  column-gap: 4px;
+  align-items: center;
+  height: 40px;
+  box-sizing: border-box;
+  padding: 0 10px;
+  border-radius: 8px;
+  background: var(--neutral-100);
+  input {
+    padding: 0;
+    border: none;
+    background: transparent;
+    font-family: Noto Sans TC;
+    font-size: 16px;
+    font-weight: 400;
+    color: var(--neutral-500);
+    &::placeholder {
+      font-family: Noto Sans TC;
+      font-size: 16px;
+      font-weight: 400;
+      color: var(--neutral-300);
+    }
+  }
+}
+
+.input-sm {
+  display: flex;
+  align-items: center;
+  column-gap: 4px;
+  height: 24px;
+  color: var(--primary-500);
+  background: var(--primary-100);
+  border-radius: 100px;
+  padding: 0 10px;
+}

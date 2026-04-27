@@ -1,0 +1,175 @@
+@import "https://cdn.jsdelivr.net/npm/@vue-flow/core@1.48.2/dist/style.css";
+@import "https://cdn.jsdelivr.net/npm/@vue-flow/core@1.48.2/dist/theme-default.css";
+@import "https://cdn.jsdelivr.net/npm/@vue-flow/controls@latest/dist/style.css";
+@import "https://cdn.jsdelivr.net/npm/@vue-flow/minimap@latest/dist/style.css";
+@import "https://cdn.jsdelivr.net/npm/@vue-flow/node-resizer@latest/dist/style.css";
+
+:root {
+  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+
+  color-scheme: light dark;
+  color: rgba(255, 255, 255, 0.87);
+  background-color: #242424;
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  --primary-600: #175e6e;
+  --primary-500: #1687a0;
+  --primary-400: #45a4b5;
+  --primary-300: #74c1ca;
+  --primary-200: #a3dddf;
+  --primary-100: #d2f4f2;
+
+  --neutral-500: #252d25;
+  --neutral-400: #595f59;
+  --neutral-300: #8d918d;
+  --neutral-200: #c1c3c1;
+  --neutral-100: #f5f5f5;
+  --neutral-000: #ffffff;
+
+  --success-500: #236d14;
+  --success-300: #5ad05a;
+  --success-100: #ccffcd;
+
+  --danger-500: #7d1818;
+  --danger-300: #dd2d2d;
+  --danger-100: #ffd5d5;
+
+  --warning-500: #c05b0e;
+  --warning-300: #fa9c2a;
+  --warning-100: #ffefcd;
+
+  --remind-500: #897a09;
+  --remind-300: #fde63e;
+  --remind-100: #fff9cd;
+
+  --font-base: 16px;
+  --font-md: 20px;
+  --font-lg: 24px;
+  --font-xl: 32px;
+  --weight-bold: 700;
+  --weight-semibold: 600;
+  --weight-medium: 500;
+  --weight-normal: 400;
+
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 16px;
+  --radius-pill: 999px;
+
+  --xs: 4px;
+  --s: 8px;
+  --sm: 12px;
+  --m: 16px;
+  --lg: 24px;
+  --xlg: 32px;
+  --border: 48px;
+  --border-side: 64px;
+  --pill: 999px;
+
+  --height-1: 36px;
+  --height-2: 32px;
+  --height-3: 24px;
+}
+
+a {
+  text-decoration: none;
+}
+
+body {
+  margin: 0;
+  font-family: Noto Sans TC;
+}
+
+#app {
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+}
+
+button {
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  background: transparent;
+  text-align: start;
+  font-family: inherit;
+  font-weight: inherit;
+  font-size: inherit;
+  color: inherit;
+}
+
+input:focus {
+  outline: none;
+}
+
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+/* 隱藏Firefox的加減按鈕 */
+input[type="number"] {
+  -moz-appearance: textfield;
+}
+
+input[type="password"]::-ms-reveal {
+  display: none;
+}
+
+ul {
+  list-style-type: none;
+  margin: 0;
+  padding: 0;
+}
+@media (prefers-color-scheme: light) {
+  :root {
+    color: #213547;
+    background-color: #ffffff;
+  }
+}
+/* 客製化滾動軸 start */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-button {
+  display: none;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+  border-radius: 8px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--neutral-200);
+  border-radius: 999px;
+  opacity: 0.8;
+}
+
+/* 客製化滾動軸 end */
+
+textarea {
+  border: none;
+  resize: none;
+  outline: none;
+}
+
+/* flow-chart */
+.vue-flow__handle {
+  width: 0;
+  height: 0;
+  background: transparent !important;
+  border: none !important;
+}
+.vue-flow__node {
+  white-space: pre-line !important;
+}
