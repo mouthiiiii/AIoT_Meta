@@ -25,7 +25,7 @@ N --> O[WebSocket Subscribe]
 O --> P[File Status Updates]
 
 K --> Q[Analyze Trigger]
-Q --> R[POST /topics/{id}/analyze]
+Q --> R[POST /topics/id/analyze]
 
 R --> O
 ```
