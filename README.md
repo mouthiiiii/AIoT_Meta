@@ -1,3 +1,4 @@
+```mermaid
 flowchart TD
 
 A[User Login] --> B[AuthStore.login]
@@ -27,3 +28,4 @@ K --> Q[Analyze Trigger]
 Q --> R[POST /topics/{id}/analyze]
 
 R --> O
+```
