@@ -1,34 +1,42 @@
-import axios from "axios";
 import type { RegenerateType } from "../types/topic";
-
-const BASE_URL = import.meta.env.VITE_BUILD;
-
-const apiClient = axios.create({
-  baseURL: BASE_URL,
-});
+import {
+  mockDeleteTopics,
+  mockDeleteTopicsInterventions,
+  mockDeleteTopicsOutcomes,
+  mockGetDefaultInterventions,
+  mockGetTopics,
+  mockGetTopicsDetail,
+  mockGetTopicsExport,
+  mockGetTopicsResultsTable1,
+  mockGetTopicsResultsTable2,
+  mockGetTopicsResultsTable3,
+  mockPatchTopicsInterventions,
+  mockPatchTopicsOutcomes,
+  mockPostTopics,
+  mockPostTopicsAnalyze,
+  mockPostTopicsInterventions,
+  mockPostTopicsOutcomes,
+  mockPostTopicsRegenerateAll,
+} from "../mock/server";
 
 export const getTopics = () => {
-  return apiClient.get(`/topics`);
+  return mockGetTopics();
 };
 
 export const postTopics = (name: string) => {
-  return apiClient.post(`/topics`, { name });
+  return mockPostTopics(name);
 };
 
 export const deleteTopics = (topic_id: string) => {
-  return apiClient.delete(`/topics/${topic_id}`, {
-    params: { topic_id },
-  });
+  return mockDeleteTopics(topic_id);
 };
 
 export const getTopicsDetail = (topic_id: string) => {
-  return apiClient.get(`/topics/${topic_id}/details`, {
-    params: { topic_id },
-  });
+  return mockGetTopicsDetail(topic_id);
 };
 
 export const getDefaultInterventions = (topic_id: string) => {
-  return apiClient.get(`/topics/${topic_id}/get_default_interventions`);
+  return mockGetDefaultInterventions(topic_id);
 };
 
 export const postTopicsInterventions = (
@@ -36,18 +44,7 @@ export const postTopicsInterventions = (
   title: string,
   description: string,
 ) => {
-  return apiClient.post(
-    `/topics/${topic_id}/interventions`,
-    {
-      title,
-      description,
-    },
-    {
-      params: {
-        topic_id,
-      },
-    },
-  );
+  return mockPostTopicsInterventions(topic_id, title, description);
 };
 
 export const patchTopicsInterventions = (
@@ -55,20 +52,11 @@ export const patchTopicsInterventions = (
   title: string,
   description: string,
 ) => {
-  return apiClient.patch(
-    `/topics/${topic_id}/interventions`,
-    {
-      title,
-      description,
-    },
-    { params: { topic_id, title } },
-  );
+  return mockPatchTopicsInterventions(topic_id, title, description);
 };
 
 export const deleteTopicsInterventions = (topic_id: string, title: string) => {
-  return apiClient.delete(`/topics/${topic_id}/interventions`, {
-    params: { topic_id, title },
-  });
+  return mockDeleteTopicsInterventions(topic_id, title);
 };
 
 export const postTopicsOutcomes = (
@@ -78,18 +66,7 @@ export const postTopicsOutcomes = (
   exp?: string,
   ctrl?: string,
 ) => {
-  return apiClient.post(
-    `/topics/${topic_id}/outcomes`,
-    {
-      title,
-      description,
-      exp: exp ?? "",
-      ctrl: ctrl ?? "",
-    },
-    {
-      params: { topic_id, title },
-    },
-  );
+  return mockPostTopicsOutcomes(topic_id, title, description, exp, ctrl);
 };
 
 export const deleteTopicsOutcomes = (
@@ -97,13 +74,7 @@ export const deleteTopicsOutcomes = (
   title: string,
   include_table2_result?: boolean,
 ) => {
-  return apiClient.delete(`/topics/${topic_id}/outcomes`, {
-    params: {
-      topic_id,
-      title,
-      include_table2_result: include_table2_result ?? false,
-    },
-  });
+  return mockDeleteTopicsOutcomes(topic_id, title, include_table2_result ?? false);
 };
 
 export const patchTopicsOutcomes = (
@@ -113,57 +84,35 @@ export const patchTopicsOutcomes = (
   exp?: string,
   ctrl?: string,
 ) => {
-  return apiClient.patch(
-    `/topics/${topic_id}/outcomes`,
-    {
-      title,
-      description,
-      exp: exp ?? "",
-      ctrl: ctrl ?? "",
-    },
-    {
-      params: { topic_id, title },
-    },
-  );
+  return mockPatchTopicsOutcomes(topic_id, title, description, exp, ctrl);
 };
 
 export const getTopicsResultsTable1 = (topic_id: string) => {
-  // Author (year), country 參數手動填入
-  return apiClient.get(`/topics/${topic_id}/results/table1`, {
-    params: { topic_id },
-  });
+  return mockGetTopicsResultsTable1(topic_id);
 };
 
 export const getTopicsResultsTable2 = (topic_id: string) => {
-  return apiClient.get(`/topics/${topic_id}/results/table2`, {
-    params: { topic_id },
-  });
+  return mockGetTopicsResultsTable2(topic_id);
 };
 
-export const getTopicsResultsTable3 = (topic_id: string, task_id?: string) => {
-  return apiClient.get(`/topics/${topic_id}/results/table3`, {
-    params: { topic_id, task_id },
-  });
+export const getTopicsResultsTable3 = (
+  topic_id: string,
+  task_id?: string,
+): Promise<{ data: any }> => {
+  return mockGetTopicsResultsTable3(topic_id, task_id);
 };
 
 export const postTopicsRegenerateAll = (
   topic_id: string,
   regenerate_type: RegenerateType,
 ) => {
-  return apiClient.post(`/topics/${topic_id}/regenerate_all`, {
-    params: { topic_id, regenerate_type },
-  });
+  return mockPostTopicsRegenerateAll(topic_id, regenerate_type);
 };
 
 export const getTopicsExport = (topic_id: string) => {
-  return apiClient.get(`/topics/${topic_id}/export`, {
-    params: { topic_id },
-    responseType: "blob",
-  });
+  return mockGetTopicsExport(topic_id);
 };
 
 export const postTopicsAnalyze = (topic_id: string) => {
-  return apiClient.post(`/topics/${topic_id}/analyze`, {
-    params: topic_id,
-  });
+  return mockPostTopicsAnalyze(topic_id);
 };

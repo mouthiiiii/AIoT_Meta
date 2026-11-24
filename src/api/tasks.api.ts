@@ -1,14 +1,13 @@
-import axios from "axios";
 import type { Table3Data, OutcomeInfo } from "../types/topic";
-
-const BASE_URL = import.meta.env.VITE_BUILD;
-
-const apiClient = axios.create({
-  baseURL: BASE_URL,
-});
+import {
+  mockDeleteTasks,
+  mockPostSaveTable1,
+  mockPostSaveTable2,
+  mockPostSaveTable3,
+} from "../mock/server";
 
 export const deleteTasks = (task_id: string) => {
-  return apiClient.delete(`/tasks/${task_id}`, { params: { task_id } });
+  return mockDeleteTasks(task_id);
 };
 
 export const postSaveTable1 = (
@@ -21,9 +20,7 @@ export const postSaveTable1 = (
     }[];
   },
 ) => {
-  return apiClient.post(`/tasks/${topic_id}/save_table1`, body, {
-    params: { topic_id },
-  });
+  return mockPostSaveTable1(topic_id, body);
 };
 
 export const postSaveTable2 = (
@@ -41,14 +38,9 @@ export const postSaveTable2 = (
     }[];
   },
 ) => {
-  // to do: use
-  return apiClient.post(`/tasks/${topic_id}/save_table2`, body, {
-    params: { topic_id },
-  });
+  return mockPostSaveTable2(topic_id, body);
 };
 
 export const postSaveTable3 = (task_id: string, body: { data: Table3Data }) => {
-  return apiClient.post(`/tasks/${task_id}/save_table3`, body, {
-    params: { task_id },
-  });
+  return mockPostSaveTable3(task_id, body);
 };

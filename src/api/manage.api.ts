@@ -1,13 +1,5 @@
-import axios from "axios";
-
-const BASE_URL = import.meta.env.VITE_BUILD;
-
-const apiClient = axios.create({
-  baseURL: BASE_URL,
-});
+import { mockGetTopicsFiles } from "../mock/server";
 
 export const getTopicsFiles = (topic_id: string) => {
-  return apiClient.get(`/topics/${topic_id}/files`, {
-    params: { topic_id },
-  });
+  return mockGetTopicsFiles(topic_id);
 };

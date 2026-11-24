@@ -1,11 +1,5 @@
-import axios from "axios";
-
-const BASE_URL = import.meta.env.VITE_BUILD;
-
-const apiClient = axios.create({
-  baseURL: BASE_URL,
-});
+import { mockPostBatchUpload } from "../mock/server";
 
 export const postBatchUpload = (formData: FormData) => {
-  return apiClient.post("/batch/upload", formData);
+  return mockPostBatchUpload(formData);
 };
